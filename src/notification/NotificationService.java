@@ -1,17 +1,15 @@
 package notification;
 
+import notification.method.NotificationMethod;
+
+import java.util.List;
+
 public class NotificationService {
-
-    private final String email;
-
-    public NotificationService(String email) {
-        this.email = email;
-    }
-
-    public void sendNotification(String message) {
-        // Send notification
-        System.out.println(message);
-        // Log notification delivery
-        System.out.println("Email sent to " + email);
+    public void sendNotification(List<NotificationMethod> methods, String message) {
+        methods.forEach(
+                method -> {
+                    method.sendNotification(message);
+                }
+        );
     }
 }
