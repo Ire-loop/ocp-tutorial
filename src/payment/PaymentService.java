@@ -21,12 +21,18 @@ package payment;
  * <p>This example is intentionally simplified to focus on the Open/Closed Principle (OCP).
  */
 public class PaymentService {
-    public void processPayment(String email, double amount) {
-        // Process payment through PayPal
-        // This is an imitation of payment through PayPal
-        System.out.println("Payment of $" + amount + " using PayPal credential: " + email);
+    public void processPayment(String method, String cardNumber, String cvv, String email, double amount) {
+        if (method == "paypal") {
+            // This is an imitation of a PayPal payment.
+            System.out.println("Payment of $" + amount + " using PayPal credential: " + email);
+        } else if (method == "credit-card") {
+            // This is an imitation of a credit-card payment.
+            System.out.println("Payment of $" + amount + " using credit card number: " + cardNumber + " using cvv: " + cvv);
+        }
+
         sendNotification("Payment of $" + amount + " received.", email);
     }
+
     private void sendNotification(String message, String email) {
         // Send notification
         System.out.println(message);
