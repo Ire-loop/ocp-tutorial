@@ -1,14 +1,12 @@
 package payment;
 
-import notification.EmailNotifier;
-
 /**
  * Demonstration-only documentation.
  *
  * <p>In a production application, this class typically depends on SDK/services such as:
  * <ul>
  *   <li>{@code com.paypal.sdk.PayPalClient}</li>
- *   <li>{@code com.company.notification.EmailNotifier}</li>
+ *   <li>{@code com.company.notification.EmailService}</li>
  * </ul>
  *
  * <p>The real implementation would likely integrate with:
@@ -23,12 +21,16 @@ import notification.EmailNotifier;
  * <p>This example is intentionally simplified to focus on the Open/Closed Principle (OCP).
  */
 public class PaymentService {
-
-    private static EmailNotifier emailNotifier;
     public void processPayment(String email, double amount) {
         // Process payment through PayPal
         // This is an imitation of payment through PayPal
         System.out.println("Payment of $" + amount + " using PayPal credential: " + email);
-        emailNotifier.sendNotification("Payment of $" + amount + " received.", email);
+        sendNotification("Payment of $" + amount + " received.", email);
+    }
+    private void sendNotification(String message, String email) {
+        // Send notification
+        System.out.println(message);
+        // Log notification delivery
+        System.out.println("Email sent to " + email);
     }
 }
